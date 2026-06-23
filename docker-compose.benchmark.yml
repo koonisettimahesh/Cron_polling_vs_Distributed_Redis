@@ -1,0 +1,29 @@
+version: '3.8'
+
+# Override for fast benchmarking - uses 50ms-200ms mock work instead of 2-10s
+services:
+  api:
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/jobs_db
+      REDIS_URL: redis://redis:6379
+      PORT: 3000
+      MOCK_WORK_MIN_MS: 50
+      MOCK_WORK_MAX_MS: 200
+
+  cron-worker:
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/jobs_db
+      REDIS_URL: redis://redis:6379
+      CRON_INTERVAL_MS: 3000
+      ENABLE_ADVISORY_LOCKING: "true"
+      WORKER_ID: cron-worker-1
+      MOCK_WORK_MIN_MS: 50
+      MOCK_WORK_MAX_MS: 200
+
+  queue-worker:
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/jobs_db
+      REDIS_URL: redis://redis:6379
+      WORKER_ID: queue-worker-1
+      MOCK_WORK_MIN_MS: 50
+      MOCK_WORK_MAX_MS: 200

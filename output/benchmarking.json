@@ -1,0 +1,12 @@
+{
+  "cron_stats": {
+    "avg_latency_ms": 10044.35,
+    "p95_latency_ms": 16608,
+    "total_throughput_jobs_per_min": 325.87
+  },
+  "queue_stats": {
+    "avg_latency_ms": 2356.17,
+    "p95_latency_ms": 4731,
+    "total_throughput_jobs_per_min": 945.18
+  }
+}
